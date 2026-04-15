@@ -1,0 +1,19 @@
+﻿{% extends 'shop/base.html' %}
+{% load custom_filters %}
+{% block title %}Редактировать запись{% endblock %}
+{% block content %}
+<h1>Редактировать запись в {{ verbose_name }}</h1>
+<form method="post" class="form">
+    {% csrf_token %}
+    {% for field in fields %}
+    <div class="form-group">
+        <label for="{{ field.name }}">{{ field.verbose_name }}</label>
+        <input type="text" name="{{ field.name }}" id="{{ field.name }}" value="{{ object|get_item:field.name }}" class="form-control">
+    </div>
+    {% endfor %}
+    <div class="form-actions">
+        <button type="submit" class="btn btn-success">Сохранить</button>
+        <a href="{% url 'table_data' table_name %}" class="btn btn-secondary">Отмена</a>
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,39 @@
+﻿{% extends 'shop/base.html' %}
+{% load custom_filters %}
+{% block title %}{{ verbose_name }}{% endblock %}
+{% block content %}
+<div class="page-header">
+    <h1>{{ verbose_name }}</h1>
+    <div class="header-actions">
+        {% if is_admin %}
+            <a href="{% url 'add_record' table_name %}" class="btn btn-success">Добавить запись</a>
+        {% endif %}
+        <a href="{% url 'table_list' %}" class="btn btn-secondary">Назад</a>
+    </div>
+</div>
+<div class="table-responsive">
+    <table class="data-table">
+        <thead>
+            <tr>
+                {% for field in fields %}<th>{{ field.verbose_name }}</th>{% endfor %}
+                {% if is_admin %}<th>Действия</th>{% endif %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for obj in objects %}
+            <tr>
+                {% for field in fields %}<td>{{ obj|get_item:field.name }}</td>{% endfor %}
+                {% if is_admin %}
+                <td class="actions">
+                    <a href="{% url 'edit_record' table_name obj.pk %}" class="btn-edit" title="Редактировать">✏️</a>
+                    <a href="{% url 'delete_record' table_name obj.pk %}" class="btn-delete" title="Удалить" onclick="return confirm('Удалить запись?')">🗑️</a>
+                </td>
+                {% endif %}
+            </tr>
+            {% empty %}
+            <tr><td colspan="{{ fields|length|add:is_admin }}">Нет данных</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

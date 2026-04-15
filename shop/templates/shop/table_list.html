@@ -1,0 +1,15 @@
+﻿{% extends 'shop/base.html' %}
+{% block title %}Список таблиц{% endblock %}
+{% block content %}
+<h1>Таблицы базы данных</h1>
+<p class="subtitle">Выберите таблицу для просмотра и управления данными</p>
+<div class="table-list">
+    {% for table in tables %}
+    <div class="table-item">
+        <span class="table-name">{{ table.verbose_name }}</span>
+        <span class="table-model">{{ table.name }}</span>
+        <a href="{% url 'table_data' table.name %}" class="btn btn-sm">Открыть</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
